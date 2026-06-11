@@ -1,15 +1,125 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+import java.util.ArrayList;
+import java.util.Scanner;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+class Student {
+
+    int id;
+    String name;
+    int age;
+
+    Student(int id, String name, int age) {
+        this.id = id;
+        this.name = name;
+        this.age = age;
+    }
+
+    void display() {
+        System.out.println("ID: " + id);
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+        System.out.println("--------------------");
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        ArrayList<Student> students = new ArrayList<>();
+
+        while (true) {
+
+            System.out.println("\n===== STUDENT MANAGEMENT SYSTEM =====");
+            System.out.println("1. Add Student");
+            System.out.println("2. View Students");
+            System.out.println("3. Search Student");
+            System.out.println("4. Delete Student");
+            System.out.println("5. Exit");
+            System.out.print("Enter Choice: ");
+
+            int choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+
+                    System.out.print("Enter Student ID: ");
+                    int id = sc.nextInt();
+
+                    sc.nextLine();
+
+                    System.out.print("Enter Student Name: ");
+                    String name = sc.nextLine();
+
+                    System.out.print("Enter Student Age: ");
+                    int age = sc.nextInt();
+
+                    students.add(new Student(id, name, age));
+
+                    System.out.println("Student Added Successfully!");
+                    break;
+
+                case 2:
+
+                    if (students.isEmpty()) {
+                        System.out.println("No Students Found!");
+                    } else {
+                        for (Student s : students) {
+                            s.display();
+                        }
+                    }
+
+                    break;
+
+                case 3:
+
+                    System.out.print("Enter Student ID to Search: ");
+                    int searchId = sc.nextInt();
+
+                    boolean found = false;
+
+                    for (Student s : students) {
+
+                        if (s.id == searchId) {
+                            s.display();
+                            found = true;
+                            break;
+                        }
+                    }
+
+                    if (!found) {
+                        System.out.println("Student Not Found!");
+                    }
+
+                    break;
+
+                case 4:
+
+                    System.out.print("Enter Student ID to Delete: ");
+                    int deleteId = sc.nextInt();
+
+                    boolean removed = students.removeIf(
+                            student -> student.id == deleteId);
+
+                    if (removed) {
+                        System.out.println("Student Deleted Successfully!");
+                    } else {
+                        System.out.println("Student Not Found!");
+                    }
+
+                    break;
+
+                case 5:
+
+                    System.out.println("Thank You!");
+                    sc.close();
+                    System.exit(0);
+
+                default:
+
+                    System.out.println("Invalid Choice!");
+            }
         }
     }
 }
